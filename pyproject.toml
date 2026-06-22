@@ -1,0 +1,49 @@
+[project]
+name = "firefly-redis"
+version = "0.0.1"
+description = "Firefly Python Redis client configuration primitives."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+  { name = "lhdht" },
+]
+dependencies = [
+  "firefly-utils==0.0.1",
+  "redis>=5.0.0",
+]
+
+[dependency-groups]
+dev = [
+  "mypy>=1.10.0",
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.23.0",
+  "ruff>=0.6.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/firefly"]
+artifacts = ["src/firefly/redis/py.typed"]
+
+[tool.uv.sources]
+firefly-utils = { path = "../py-utils", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests"]
+mypy_path = ["src"]
+explicit_package_bases = true
+ignore_missing_imports = true
